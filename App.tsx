@@ -4,41 +4,32 @@
  *
  * @format
  */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import { SafeAreaProvider, } from 'react-native-safe-area-context';
+import { useMarketTickers } from './src/hooks';
+import { DEFAULT_SYMBOLS } from './src/constants';
+import { TickerList, TickerDetailsModal } from './src/components';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  useMarketTickers(DEFAULT_SYMBOLS);
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <View style={{ flex: 1 }}>
+        <TickerList />
+        <TickerDetailsModal />
+      </View>
     </SafeAreaProvider>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f5f5f5'
   },
 });
 
